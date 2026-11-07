@@ -1,12 +1,11 @@
 FileVersion = 1
-Projects = {raylib-beef = "*", rlCImGuiBeef = {Path = "."}, ImGui = "*", example = {Path = "example"}}
-ExtraPlatforms = ["wasm32"]
+ExtraPlatforms = ["Win32", "Win64", "wasm32"]
 
 [Workspace]
 StartupProject = "example"
 
-[Configs.Test.Win32]
-ConfigSelections = {raylib-beef = {Config = "Debug"}}
-
-[Configs.Test.Win64]
-ConfigSelections = {raylib-beef = {Config = "Debug"}}
+[Projects]
+raylib-beef = {Path = "../raylib-beef/raylib-beef"}
+rlCImGuiBeef = {Path = "."}
+ImGui = {Path = "../imgui-beef"}
+example = {Path = "example"}

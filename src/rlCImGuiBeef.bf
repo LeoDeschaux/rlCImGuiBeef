@@ -80,7 +80,7 @@ public static class rlCImGuiBeef
 		// Setup Dear ImGui context
 		ImGui.CreateContext(null);
 		//ImGui.IO *ioptr = ImGui.GetIO();
-		ImGui.IO *ioptr = ImGui.GetIO_Nil();
+		ImGui.IO *ioptr = ImGui.GetIO();
 		ioptr.ConfigFlags |= ImGui.ConfigFlags.NavEnableKeyboard; // Enable Keyboard Controls
 		ioptr.ConfigFlags |= ImGui.ConfigFlags.NavEnableGamepad;  // Enable Gamepad Controls
 

@@ -40,3 +40,19 @@ LibPaths = ["$(ProjectDir)/lib/$(Platform)/rlcimgui.lib"]
 
 [Configs.Test.Win64]
 LibPaths = ["$(ProjectDir)/lib/$(Platform)/rlcimgui.lib"]
+
+[Configs.Debug.Linux64]
+LibPaths = ["$(ProjectDir)/lib/$(Platform)/librlcimgui.a"]
+OtherLinkFlags = "-lstdc++ -lm"
+
+[Configs.Release.Linux64]
+LibPaths = ["$(ProjectDir)/lib/$(Platform)/librlcimgui.a"]
+OtherLinkFlags = "-lstdc++ -lm"
+
+[Configs.Paranoid.Linux64]
+LibPaths = ["$(ProjectDir)/lib/$(Platform)/librlcimgui.a"]
+OtherLinkFlags = "-lstdc++ -lm"
+
+[Configs.Test.Linux64]
+LibPaths = ["$(ProjectDir)/lib/$(Platform)/librlcimgui.a"]
+OtherLinkFlags = "-lstdc++ -lm"

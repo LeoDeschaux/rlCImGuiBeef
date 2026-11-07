@@ -6,9 +6,7 @@ StartupObject = "example.Program"
 
 [Dependencies]
 corlib = "*"
-raylib-beef = "*"
 rlCImGuiBeef = "*"
-ImGui = "*"
 
 [Configs.Debug.Win64]
 TargetDirectory = "$(ProjectDir)/dist/$(Platform)_$(Configuration)"
@@ -47,4 +45,16 @@ TargetDirectory = "$(ProjectDir)/dist/$(Platform)_$(Configuration)"
 TargetDirectory = "$(ProjectDir)/dist/$(Platform)_$(Configuration)"
 
 [Configs.Test.wasm32]
+TargetDirectory = "$(ProjectDir)/dist/$(Platform)_$(Configuration)"
+
+[Configs.Debug.Linux64]
+TargetDirectory = "$(ProjectDir)/dist/$(Platform)_$(Configuration)"
+
+[Configs.Release.Linux64]
+TargetDirectory = "$(ProjectDir)/dist/$(Platform)_$(Configuration)"
+
+[Configs.Paranoid.Linux64]
+TargetDirectory = "$(ProjectDir)/dist/$(Platform)_$(Configuration)"
+
+[Configs.Test.Linux64]
 TargetDirectory = "$(ProjectDir)/dist/$(Platform)_$(Configuration)"
