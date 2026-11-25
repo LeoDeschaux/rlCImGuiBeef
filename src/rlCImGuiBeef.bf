@@ -115,10 +115,18 @@ public static class rlCImGuiBeef
 		ImGui.NewFrame();
 	}
 
+	public static void rlCImGuiReloadFonts() => ImGui_ImplRaylib_BuildFontAtlas();
+
+	public static Action OnBeforeRenderDrawData;
+
 	public static void rlCImGuiEnd()
 	{
 		// Rendering
 		ImGui.Render();
+
+		if(OnBeforeRenderDrawData != null)
+			OnBeforeRenderDrawData();
+
 		ImGui_ImplRaylib_RenderDrawData(ImGui.GetDrawData());
 	}
 

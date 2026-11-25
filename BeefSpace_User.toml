@@ -69,7 +69,7 @@ TabWidth = 103.0
 TabIsPinned = false
 Type = "SourceViewPanel"
 FilePath = "src/rlCImGuiBeef.bf"
-CursorPos = 106
+CursorPos = 355
 ProjectName = "rlCImGuiBeef"
 
 [[MainDockingFrame.DockedWidgets]]
