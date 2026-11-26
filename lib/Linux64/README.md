@@ -2,7 +2,8 @@
 
 `librlcimgui.a` is the C backend library used by the `rlCImGuiBeef` project on
 Linux. It contains `imgui_impl_raylib.c` and `rlcimgui.c` from
-[LeoDeschaux/raylib-cimgui](https://github.com/LeoDeschaux/raylib-cimgui).
+[LeoDeschaux/raylib-cimgui](https://github.com/LeoDeschaux/raylib-cimgui),
+pinned to a specific commit by `external/build_linux64.sh`.
 
 It is built against the same cimgui headers that the `imgui-beef` project uses
 (`../imgui-beef/cimgui`, Dear ImGui 1.92.1 docking) and raylib 5.5, matching the
@@ -11,31 +12,24 @@ It is built against the same cimgui headers that the `imgui-beef` project uses
 ## Rebuilding
 
 ```sh
-git clone https://github.com/LeoDeschaux/raylib-cimgui /tmp/raylib-cimgui
-cd /tmp/raylib-cimgui
-
-# This checkout's `igGetContentRegionAvail` still uses the old return-by-value
-# API; the cimgui version used by imgui-beef returns it through an out param.
-sed -i 's/ImVec2 area = igGetContentRegionAvail();/ImVec2 area;\n    igGetContentRegionAvail(\&area);/' rlcimgui.c
-
-RLC=$PWD
-CIMGUI=/path/to/imgui-beef/cimgui
-RAYLIB=/path/to/raylib-5.5/src   # contains raylib.h and rlgl.h
-OUT=/tmp/rlcimgui-linux64
-mkdir -p "$OUT" && cd "$OUT"
-
-gcc -c -g -O2 -fPIC -I"$RLC" -I"$CIMGUI" -I"$RAYLIB" \
-    -DImTextureRef_c=ImTextureRef "$RLC/imgui_impl_raylib.c" -o imgui_impl_raylib.o
-gcc -c -g -O2 -fPIC -I"$RLC" -I"$CIMGUI" -I"$RAYLIB" \
-    -DImTextureRef_c=ImTextureRef "$RLC/rlcimgui.c" -o rlcimgui.o
-
-ar rcs librlcimgui.a imgui_impl_raylib.o rlcimgui.o
-cp librlcimgui.a /path/to/rlCImGuiBeef/lib/Linux64/
+./external/build_linux64.sh           # build and install lib/Linux64/librlcimgui.a
+./external/build_linux64.sh --clean   # also remove external/build first
 ```
 
-The `-DImTextureRef_c=ImTextureRef` define adapts the newer cimgui type name
-used by raylib-cimgui to the name used by the cimgui version in `imgui-beef`.
+The script clones `https://github.com/LeoDeschaux/raylib-cimgui` into
+`external/raylib-cimgui` when it is missing, checks out the pinned commit and
+compiles with `-g -O2 -fPIC -DImTextureRef_c=ImTextureRef`. The define adapts
+the newer cimgui type name used by raylib-cimgui to the name used by the cimgui
+version in `imgui-beef`.
+
+## Keyboard layout
+
+`rlcimgui.c` translates physical raylib keys to the active keyboard layout
+before feeding them to ImGui, so `Ctrl+A`, `Ctrl+Z`, cut/copy/paste and undo
+follow the key labels on AZERTY, QWERTZ and other layouts. On Linux it
+dlopen()s `libX11.so.6` and queries XKB at runtime, so the library keeps no X11
+link dependency and works under XWayland.
 
 When linking, cimgui is a C++ static library, so the final executable needs
-`-lstdc++` (and `-lm`). The `rlCImGuiBeef` project adds these through
-`OtherLinkFlags` in its `Linux64` configurations.
+`-lstdc++` (plus `-lm` and `-ldl`). The `rlCImGuiBeef` project adds these
+through `OtherLinkFlags` in its `Linux64` configurations.

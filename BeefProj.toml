@@ -25,7 +25,7 @@ LibPaths = ["$(ProjectDir)/lib/$(Platform)/rlcimgui.lib"]
 LibPaths = ["$(ProjectDir)/lib/wasm/librlcimgui.a"]
 
 [Configs.Debug.Linux64]
-OtherLinkFlags = "-lstdc++ -lm"
+OtherLinkFlags = "-lstdc++ -lm -ldl"
 LibPaths = ["$(ProjectDir)/lib/$(Platform)/librlcimgui.a"]
 
 [Configs.Release.Win32]
@@ -35,7 +35,7 @@ LibPaths = ["$(ProjectDir)/lib/$(Platform)/rlcimgui.lib"]
 LibPaths = ["$(ProjectDir)/lib/$(Platform)/rlcimgui.lib"]
 
 [Configs.Release.Linux64]
-OtherLinkFlags = "-lstdc++ -lm"
+OtherLinkFlags = "-lstdc++ -lm -ldl"
 LibPaths = ["$(ProjectDir)/lib/$(Platform)/librlcimgui.a"]
 
 [Configs.Paranoid.Win32]
@@ -45,7 +45,7 @@ LibPaths = ["$(ProjectDir)/lib/$(Platform)/rlcimgui.lib"]
 LibPaths = ["$(ProjectDir)/lib/$(Platform)/rlcimgui.lib"]
 
 [Configs.Paranoid.Linux64]
-OtherLinkFlags = "-lstdc++ -lm"
+OtherLinkFlags = "-lstdc++ -lm -ldl"
 LibPaths = ["$(ProjectDir)/lib/$(Platform)/librlcimgui.a"]
 
 [Configs.Test.Win32]
@@ -55,13 +55,13 @@ LibPaths = ["$(ProjectDir)/lib/$(Platform)/rlcimgui.lib"]
 LibPaths = ["$(ProjectDir)/lib/$(Platform)/rlcimgui.lib"]
 
 [Configs.Test.Linux64]
-OtherLinkFlags = "-lstdc++ -lm"
+OtherLinkFlags = "-lstdc++ -lm -ldl"
 LibPaths = ["$(ProjectDir)/lib/$(Platform)/librlcimgui.a"]
 
 [Configs.Debug.RG35XX]
-OtherLinkFlags = "-lstdc++ -lm"
+OtherLinkFlags = "-lstdc++ -lm -ldl"
 LibPaths = ["$(ProjectDir)/lib/$(Platform)/librlcimgui.a"]
 
 [Configs.Release.RG35XX]
-OtherLinkFlags = "-lstdc++ -lm"
+OtherLinkFlags = "-lstdc++ -lm -ldl"
 LibPaths = ["$(ProjectDir)/lib/$(Platform)/librlcimgui.a"]

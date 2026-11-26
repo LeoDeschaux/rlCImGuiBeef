@@ -18,7 +18,7 @@ PROJECT_DIR="$(cd "${SCRIPT_DIR}/.." && pwd)"
 BEEF_DIR="$(cd "${PROJECT_DIR}/.." && pwd)"
 
 RLC_REPO="https://github.com/LeoDeschaux/raylib-cimgui"
-RLC_REF="2da670268222fbfeb6eb94abac48665770e9b025"
+RLC_REF="3970dd6e656e448bfaa667b495c375867f90b1d1"
 
 RLC_DIR="${SCRIPT_DIR}/raylib-cimgui"
 BUILD_DIR="${SCRIPT_DIR}/build/rg35xx"
