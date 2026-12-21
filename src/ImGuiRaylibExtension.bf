@@ -148,7 +148,7 @@ public extension ImGui
 		for(int i = 0; i < maxBufferSize-1 && i < outStrs.Length; i++)
 			buffer[i] = outStrs[i];
 
-		bool res = ImGui.InputText(label, buffer, (uint64)maxBufferSize, flags);
+		bool res = ImGui.InputText(label, buffer, (uint)maxBufferSize, flags);
 
 		outStrs.Clear();
 		outStrs.Append(buffer);
@@ -164,7 +164,7 @@ public extension ImGui
 		for(int i = 0; i < maxBufferSize-1 && i < outStrs.Length; i++)
 			buffer[i] = outStrs[i];
 
-		ImGui.InputTextMultiline(label, buffer, (uint64)maxBufferSize);
+		ImGui.InputTextMultiline(label, buffer, (uint)maxBufferSize);
 
 		outStrs.Clear();
 		outStrs.Append(buffer);
